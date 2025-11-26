@@ -2,15 +2,18 @@
 
 namespace VankovPN_01_03
 {
-    public class FoodWithFats : Food
+    public class FoodFats : Food
     {
         public double P;
 
-        public FoodWithFats(string name, double protein, double carbs, double p) : base(name, protein, carbs)
+        //класс потомок
+        public FoodFats(string name, double protein, double carbs, double p) : base(name, protein, carbs)
         {
             P = p;
         }
 
+
+        //метод расчета качества с Qp
         public double CalculateQp()
         {
             double q = base.CalculateQ();
@@ -24,7 +27,7 @@ namespace VankovPN_01_03
                 return q * 1.5 + P * 10;
             }
         }
-
+        //метод инф. о продкуте с жирами
         public override string GetInfo()
         {
             return $"Продукт: {Name}, Белки: {Protein}, Углеводы: {Carbs}, Жиры: {P}, Качество Qp: {CalculateQp():F2}";

@@ -23,9 +23,10 @@
             this.numCarbs = new System.Windows.Forms.NumericUpDown();
             this.label4 = new System.Windows.Forms.Label();
             this.numFats = new System.Windows.Forms.NumericUpDown();
-            this.btnBase = new System.Windows.Forms.Button();
-            this.btnDerived = new System.Windows.Forms.Button();
             this.lblResult = new System.Windows.Forms.Label();
+            this.radioQ = new System.Windows.Forms.RadioButton();
+            this.radioQp = new System.Windows.Forms.RadioButton();
+            this.btnCalculate = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.numProtein)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numCarbs)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numFats)).BeginInit();
@@ -34,15 +35,16 @@
             // label1
             // 
             this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label1.Location = new System.Drawing.Point(20, 25);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(109, 13);
+            this.label1.Size = new System.Drawing.Size(127, 13);
             this.label1.TabIndex = 0;
             this.label1.Text = "Название продукта:";
             // 
             // txtName
             // 
-            this.txtName.Location = new System.Drawing.Point(140, 22);
+            this.txtName.Location = new System.Drawing.Point(153, 25);
             this.txtName.Name = "txtName";
             this.txtName.Size = new System.Drawing.Size(180, 20);
             this.txtName.TabIndex = 1;
@@ -96,9 +98,9 @@
             this.label4.AutoSize = true;
             this.label4.Location = new System.Drawing.Point(20, 145);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(99, 13);
+            this.label4.Size = new System.Drawing.Size(55, 13);
             this.label4.TabIndex = 6;
-            this.label4.Text = "Жиры (г) [для Qp]:";
+            this.label4.Text = "Жиры (г):";
             // 
             // numFats
             // 
@@ -113,28 +115,9 @@
             this.numFats.Size = new System.Drawing.Size(120, 20);
             this.numFats.TabIndex = 7;
             // 
-            // btnBase
-            // 
-            this.btnBase.Location = new System.Drawing.Point(23, 190);
-            this.btnBase.Name = "btnBase";
-            this.btnBase.Size = new System.Drawing.Size(140, 40);
-            this.btnBase.TabIndex = 8;
-            this.btnBase.Text = "Рассчитать Q";
-            this.btnBase.UseVisualStyleBackColor = true;
-            this.btnBase.Click += new System.EventHandler(this.btnBase_Click);
-            // 
-            // btnDerived
-            // 
-            this.btnDerived.Location = new System.Drawing.Point(180, 190);
-            this.btnDerived.Name = "btnDerived";
-            this.btnDerived.Size = new System.Drawing.Size(140, 40);
-            this.btnDerived.TabIndex = 9;
-            this.btnDerived.Text = "Рассчитать Qp ";
-            this.btnDerived.UseVisualStyleBackColor = true;
-            this.btnDerived.Click += new System.EventHandler(this.btnDerived_Click);
-            // 
             // lblResult
             // 
+            this.lblResult.BackColor = System.Drawing.SystemColors.ActiveBorder;
             this.lblResult.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lblResult.Location = new System.Drawing.Point(23, 248);
             this.lblResult.Name = "lblResult";
@@ -142,14 +125,50 @@
             this.lblResult.TabIndex = 10;
             this.lblResult.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // radioQ
+            // 
+            this.radioQ.AutoSize = true;
+            this.radioQ.Checked = true;
+            this.radioQ.Location = new System.Drawing.Point(23, 180);
+            this.radioQ.Name = "radioQ";
+            this.radioQ.Size = new System.Drawing.Size(94, 17);
+            this.radioQ.TabIndex = 11;
+            this.radioQ.TabStop = true;
+            this.radioQ.Text = "Рассчитать Q";
+            this.radioQ.UseVisualStyleBackColor = true;
+            this.radioQ.CheckedChanged += new System.EventHandler(this.radioQ_CheckedChanged);
+            // 
+            // radioQp
+            // 
+            this.radioQp.AutoSize = true;
+            this.radioQp.Location = new System.Drawing.Point(23, 203);
+            this.radioQp.Name = "radioQp";
+            this.radioQp.Size = new System.Drawing.Size(100, 17);
+            this.radioQp.TabIndex = 12;
+            this.radioQp.Text = "Рассчитать Qp";
+            this.radioQp.UseVisualStyleBackColor = true;
+            this.radioQp.CheckedChanged += new System.EventHandler(this.radioQp_CheckedChanged);
+            // 
+            // btnCalculate
+            // 
+            this.btnCalculate.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.btnCalculate.Location = new System.Drawing.Point(150, 180);
+            this.btnCalculate.Name = "btnCalculate";
+            this.btnCalculate.Size = new System.Drawing.Size(140, 40);
+            this.btnCalculate.TabIndex = 13;
+            this.btnCalculate.Text = "Рассчитать";
+            this.btnCalculate.UseVisualStyleBackColor = false;
+            this.btnCalculate.Click += new System.EventHandler(this.btnCalculate_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(476, 322);
+            this.Controls.Add(this.btnCalculate);
+            this.Controls.Add(this.radioQp);
+            this.Controls.Add(this.radioQ);
             this.Controls.Add(this.lblResult);
-            this.Controls.Add(this.btnDerived);
-            this.Controls.Add(this.btnBase);
             this.Controls.Add(this.numFats);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.numCarbs);
@@ -176,8 +195,9 @@
         private System.Windows.Forms.NumericUpDown numCarbs;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.NumericUpDown numFats;
-        private System.Windows.Forms.Button btnBase;
-        private System.Windows.Forms.Button btnDerived;
         private System.Windows.Forms.Label lblResult;
+        private System.Windows.Forms.RadioButton radioQ;
+        private System.Windows.Forms.RadioButton radioQp;
+        private System.Windows.Forms.Button btnCalculate;
     }
 }
